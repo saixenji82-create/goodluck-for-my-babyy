@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Luck, My Love 💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb, #fff0f5);
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #ff1e73;
+      margin-top: 80px;
+      text-shadow: 2px 2px 10px rgba(255, 20, 147, 0.5);
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff77a9; }
+      to { text-shadow: 0 0 25px #ff1493; }
+    }
+
+    #message {
+      font-size: 1.8rem;
+      color: #ff007f;
+      margin-top: 25px;
+      opacity: 0;
+      animation: fadeIn 2s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .heart {
+      position: fixed;
+      color: pink;
+      animation: float 6s linear infinite;
+      bottom: 0;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(0.5); opacity: 0; }
+    }
+
+    button {
+      background: #ff1e73;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      margin-top: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 0, 100, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #ff4d94;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>Good Luck sa Exam, My Babyy! 💖</h1>
+  <div id="message">I believe in you! Kaya mo 'yan, babyy 💕</div>
+  <button onclick="cheer()">🎶 Click for Love & Luck</button>
+
+  <!-- 🎵 Local background music file -->
+  <audio id="bgMusic" loop autoplay>
+    <source src="7a6429cf-80bd-4a92-9dec-93714e99ddef.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const bgMusic = document.getElementById("bgMusic");
+
+    // Auto play fix for browsers (requires user interaction)
+    document.body.addEventListener("click", () => {
+      bgMusic.play();
+    }, { once: true });
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.style.position = "fixed";
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.top = "-10px";
+      confetti.style.width = "10px";
+      confetti.style.height = "10px";
+      confetti.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+      confetti.style.borderRadius = "50%";
+      document.body.appendChild(confetti);
+      confetti.animate(
+        [
+          { transform: "translateY(0)" },
+          { transform: "translateY(100vh)" }
+        ],
+        { duration: 3000, iterations: 1 }
+      );
+      setTimeout(() => confetti.remove(), 3000);
+    }
+
+    function cheer() {
+      bgMusic.play();
+      for (let i = 0; i < 80; i++) createHeart();
+      for (let i = 0; i < 50; i++) createConfetti();
+
+      setTimeout(() => {
+        alert("💖 Good luck on your exam, babyy I just want you to know how proud I am of you. You’ve worked so hard and gave your best, so no matter what happens, I’ll always be proud of you. Just stay calm, focus, and trust yourself. Don’t let stress take over, okay? I believe in you so much. I’ll be here cheering for you every step of the way. 💖");
+      }, 2000);
+    }
+
+    setInterval(createHeart, 800);
+  </script>
+</body>
+</html>
